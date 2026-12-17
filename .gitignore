@@ -1,0 +1,30 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Credentials
+*.pem
+*.key
+*key*.json
+*credentials*.json
+.env
+.env.*
+id_rsa
+id_ed25519
+
+# System files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,49 @@
+#!/bin/bash
+
+set -e
+
+mkdir -p /var/www/html
+
+cat > /var/www/html/index.html <<HTML
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Netology 15.2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+        img {
+            max-width: 100%;
+            border-radius: 12px;
+        }
+        .server {
+            color: #38bdf8;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Домашнее задание 15.2</h1>
+    <h2>Yandex Cloud — Instance Group</h2>
+
+    <p class="server">Backend: $(hostname)</p>
+
+    <img src="${image_url}" alt="Yandex Object Storage">
+
+    <p>Изображение загружено из Object Storage</p>
+    <p>Network Load Balancer | LAMP | Terraform</p>
+</body>
+</html>
+HTML
+
+systemctl enable --now apache2
+systemctl is-active --quiet apache2
+
+echo "OK" > /var/www/html/health.html
